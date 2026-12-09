@@ -10,6 +10,18 @@ I build applications end to end, from schema design and access control in Postgr
 
 ## Selected projects
 
+### [Tax Point](https://github.com/aryansajiv19/tax-point)
+
+<a href="https://tax-point.vercel.app"><img src="https://raw.githubusercontent.com/aryansajiv19/tax-point/main/docs/ask.png" alt="Tax Point answering a UK tax question with numbered citations to ITEPA 2003" width="640"></a>
+
+A research tool that answers UK employment-tax questions only from the text of ITEPA 2003, citing every claim to the subsection, and says "no answer found" when the Act doesn't cover it.
+
+- Hybrid retrieval: BM25 and vector search merged with reciprocal rank fusion put the right subsection in the top 5 for 10 of 11 test questions (vector search alone: 9). Always keeping each retriever's #1 fixed a case where fusion pushed the best match out.
+- A research agent searches in the Act's own wording, follows cross-references, then a second Claude pass checks each sentence against its sources; it cited the expected subsection on 10 of 10 unseen questions and refused both out-of-scope ones.
+- Answers without a valid citation are refused, and the same index is exposed as MCP tools. Moved from Streamlit to a serverless web app on Vercel by swapping the vector database for precomputed ONNX embeddings, with retrieval scores unchanged.
+
+Python, Claude, rank_bm25, ONNX embeddings, MCP, Vercel · [Live demo](https://tax-point.vercel.app)
+
 ### [Tip of the Tongue](https://github.com/aryansajiv19/Tip-of-the-Tongue)
 
 <a href="https://github.com/aryansajiv19/Tip-of-the-Tongue"><img src="https://raw.githubusercontent.com/aryansajiv19/Tip-of-the-Tongue/main/docs/assets/demo.gif" alt="Tip of the Tongue overlay offering the word a speaker stalled on" width="640"></a>
@@ -66,7 +78,7 @@ Node.js, Express, PostgreSQL, React, Claude, Docker
 **Languages:** TypeScript, JavaScript, Python, SQL  
 **Frontend:** React, Next.js, Tailwind CSS, Electron  
 **Backend:** Node.js, Express, Supabase, PostgreSQL (RLS, PL/pgSQL, triggers, indexing)  
-**AI:** OpenAI, Claude and Gemini APIs, structured outputs, Deepgram speech-to-text  
+**AI:** OpenAI, Claude and Gemini APIs, RAG and hybrid search, agents and MCP, structured outputs, Deepgram speech-to-text  
 **Testing:** Vitest, Playwright, pgTAP  
 **Infrastructure:** GitHub Actions, Docker, Vercel
 
