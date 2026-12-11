@@ -16,11 +16,11 @@ I build applications end to end, from schema design and access control in Postgr
 
 A research tool that answers UK employment-tax questions only from the text of ITEPA 2003, citing every claim to the subsection, and says "no answer found" when the Act doesn't cover it.
 
-- Hybrid retrieval: BM25 and vector search merged with reciprocal rank fusion put the right subsection in the top 5 for 10 of 11 test questions (vector search alone: 9). Always keeping each retriever's #1 fixed a case where fusion pushed the best match out.
-- A research agent searches in the Act's own wording, follows cross-references, then a second Claude pass checks each sentence against its sources; it cited the expected subsection on 10 of 10 unseen questions and refused both out-of-scope ones.
+- Hybrid retrieval: BM25 and vector search merged with reciprocal rank fusion put the right subsection in the top 5 for 58 of 64 test questions (vector alone: 52, keyword alone: 47). Always keeping each retriever's #1 fixed a case where fusion pushed the best match out.
+- A research agent searches in the Act's own wording, follows cross-references, then a second Claude pass checks each sentence against its sources. On a 73-question eval with a separate Claude grader, 63 of 64 answers were graded correct, none wrong, and all 9 out-of-scope questions were refused. CI gates every change on lint, tests and retrieval recall.
 - Answers without a valid citation are refused, and the same index is exposed as MCP tools. Moved from Streamlit to a serverless web app on Vercel by swapping the vector database for precomputed ONNX embeddings, with retrieval scores unchanged.
 
-Python, Claude, rank_bm25, ONNX embeddings, MCP, Vercel · [Live demo](https://tax-point.vercel.app)
+Python, Claude, rank_bm25, ONNX embeddings, MCP, GitHub Actions, Vercel · [Live demo](https://tax-point.vercel.app) · [Demo film](https://aryansajiv.vercel.app/videos/tax-point.mp4)
 
 ### [Tip of the Tongue](https://github.com/aryansajiv19/Tip-of-the-Tongue)
 
