@@ -34,9 +34,9 @@ TypeScript, Fastify, WebSockets, React, Electron, Deepgram, Claude Haiku · [Dow
 
 <a href="https://plan-ind.vercel.app"><img src="https://raw.githubusercontent.com/aryansajiv19/plan-ind/main/docs/media/flow.gif" alt="Dealt group voting through elimination rounds" width="640"></a>
 
-Helps friend groups in Dubai agree where to go: the host sets a budget and distance, the app deals nine places, and everyone votes live.
+Helps friend groups in Dubai agree where to go: the host sets the budget, distance and kind of outing, the app deals nine places, and everyone votes live.
 
-- **One vote each:** ballots go through a database function, so votes sent at the same moment still count once. A local load test handled 200 simultaneous voters in under 250 ms.
+- **One vote each:** ballots go through a database function, so votes sent at the same moment still count once. In a local load test of 200 simultaneous votes, 99% finished in under 250 ms.
 - **Safe imports:** links people paste are checked so the server can't be tricked into reaching private addresses.
 
 Next.js, React, TypeScript, Supabase, OpenAI · [Live app](https://plan-ind.vercel.app) · [Demo without an account](https://plan-ind.vercel.app/demo)
@@ -48,7 +48,7 @@ Next.js, React, TypeScript, Supabase, OpenAI · [Live app](https://plan-ind.verc
 Maps a software career as a star chart and shows what to learn next. Started at MLH GreatUniHack 2025, where our team of four placed 2nd of 50+; the backend, server-side grading and tests came afterwards.
 
 - **Rankings that keep up:** replacing a per-row count with one window function cut a leaderboard query from 5.4 s to 3.4 ms at 10,000 test players.
-- **Scores that can't be faked:** quizzes are graded in the database, and CI fails if an answer reaches the browser.
+- **Grading on the server:** quizzes are graded in the database, and CI fails if the answer key ends up in the client bundle.
 
 React, TypeScript, Supabase, Playwright, pgTAP · [Live demo](https://skillverse-sable.vercel.app)
 
